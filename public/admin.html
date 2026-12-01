@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاضر | لوحة تحكم الأدمن</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark">ح</span>
+        <span>حاضر — لوحة الإدارة</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="/index.html" class="btn btn-secondary btn-sm">عرض الموقع</a>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">تسجيل الخروج</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div id="adminLoading" class="state-box">جاري التحقق من الجلسة وتحميل البيانات...</div>
+
+    <div id="adminContent" class="admin-stack hidden">
+      <!-- Add / Edit Event Form -->
+      <section class="card">
+        <div class="section-header">
+          <h2 id="formHeading" class="section-title">إضافة فعالية جديدة</h2>
+          <button type="button" id="cancelEditBtn" class="btn btn-secondary btn-sm hidden">إلغاء التعديل</button>
+        </div>
+
+        <div id="eventFormAlert" class="alert hidden" role="alert"></div>
+
+        <form id="eventForm" novalidate>
+          <input type="hidden" id="editingEventId" value="">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="titleInput">عنوان الفعالية</label>
+              <input type="text" id="titleInput" class="form-control" required placeholder="مثال: ورشة أساسيات Node.js">
+            </div>
+
+            <div class="form-group">
+              <label for="locationInput">المكان</label>
+              <input type="text" id="locationInput" class="form-control" required placeholder="مثال: القاهرة - مساحة عمل">
+            </div>
+
+            <div class="form-group">
+              <label for="dateInput">التاريخ والوقت</label>
+              <input type="datetime-local" id="dateInput" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label for="capacityInput">السعة القصوى (عدد المقاعد)</label>
+              <input type="number" id="capacityInput" class="form-control" required min="1" placeholder="100">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="descriptionInput">تفاصيل الفعالية</label>
+            <textarea id="descriptionInput" class="form-control" required placeholder="اكتب وصفاً واضحاً للفعالية والمحاور..."></textarea>
+          </div>
+
+          <button type="submit" id="saveEventBtn" class="btn btn-primary">إضافة الفعالية</button>
+        </form>
+      </section>
+
+      <!-- Events List -->
+      <section class="card">
+        <div class="section-header">
+          <h2 class="section-title">إدارة الفعاليات</h2>
+        </div>
+
+        <div id="eventsAlert" class="alert hidden" role="alert"></div>
+        <div id="noEventsBox" class="state-box hidden">لا توجد فعاليات مضافة حتى الآن.</div>
+
+        <div id="eventsTableWrapper" class="table-wrapper hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>الفعالية</th>
+                <th>التاريخ</th>
+                <th>المكان</th>
+                <th>المسجلون / السعة</th>
+                <th>الحالة</th>
+                <th>الإجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="eventsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Registrants Viewer -->
+      <section class="card" id="registrantsSection">
+        <div class="section-header">
+          <h2 class="section-title">المسجلون في الفعالية</h2>
+          <div style="min-width: 240px;">
+            <select id="registrantsEventSelect" class="form-control" aria-label="اختر الفعالية">
+              <option value="">اختر فعالية لعرض المسجلين...</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="registrantsAlert" class="alert hidden" role="alert"></div>
+        <div id="registrantsEmpty" class="state-box">اختر فعالية من القائمة أو اضغط "عرض المسجلين" من جدول الفعاليات.</div>
+
+        <div id="registrantsTableWrapper" class="table-wrapper hidden">
+          <table>
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>البريد الإلكتروني</th>
+                <th>رقم الهاتف</th>
+                <th>كود التسجيل</th>
+              </tr>
+            </thead>
+            <tbody id="registrantsTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">منصة حاضر لإدارة الفعاليات والتسجيل © 2026</div>
+  </footer>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

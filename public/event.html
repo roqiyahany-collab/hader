@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاضر | تفاصيل الفعالية</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark">ح</span>
+        <span>حاضر</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="/index.html" class="btn btn-secondary btn-sm">كل الفعاليات</a>
+        <a href="/admin-login.html" class="btn btn-secondary btn-sm">لوحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div id="pageAlert" class="alert hidden" role="alert"></div>
+    <div id="loadingBox" class="state-box">جاري تحميل تفاصيل الفعالية...</div>
+
+    <div id="detailsLayout" class="details-layout hidden">
+      <article class="card">
+        <div class="section-header">
+          <h1 id="eventTitle" class="section-title"></h1>
+          <span id="seatsBadge" class="badge"></span>
+        </div>
+
+        <ul id="eventMeta" class="meta-list"></ul>
+
+        <div id="eventDescription" class="event-description"></div>
+      </article>
+
+      <section class="card">
+        <h2 class="section-title" style="margin-bottom: 14px;">التسجيل في الفعالية</h2>
+        <div id="formAlert" class="alert hidden" role="alert"></div>
+        <div id="closedNotice" class="alert alert-warning hidden"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-group">
+            <label for="nameInput">الاسم الكامل</label>
+            <input type="text" id="nameInput" name="name" class="form-control" required placeholder="أدخل اسمك الكامل">
+          </div>
+
+          <div class="form-group">
+            <label for="emailInput">البريد الإلكتروني</label>
+            <input type="email" id="emailInput" name="email" class="form-control" required placeholder="name@example.com">
+          </div>
+
+          <div class="form-group">
+            <label for="phoneInput">رقم الهاتف</label>
+            <input type="tel" id="phoneInput" name="phone" class="form-control" required placeholder="01000000000">
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn btn-primary btn-block">تأكيد التسجيل</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">منصة حاضر لإدارة الفعاليات والتسجيل © 2026</div>
+  </footer>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/event.js"></script>
+</body>
+</html>

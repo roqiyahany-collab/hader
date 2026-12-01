@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاضر | تأكيد التسجيل</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark">ح</span>
+        <span>حاضر</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="/index.html" class="btn btn-secondary btn-sm">العودة للفعاليات</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="narrow-wrapper">
+      <div id="confirmationCard" class="card confirmation-card hidden">
+        <div class="confirmation-icon">✓</div>
+        <h1>تم التسجيل بنجاح!</h1>
+        <p style="color: var(--text-muted); margin-top: 6px;">احتفظ بكود التسجيل التالي لإثبات تسجيلك عند الحضور.</p>
+
+        <div class="code-box">
+          <span class="code-label">كود التسجيل الخاص بك</span>
+          <strong id="registrationCode" class="code-value"></strong>
+          <div style="margin-top: 12px;">
+            <button type="button" id="copyCodeBtn" class="btn btn-secondary btn-sm">نسخ الكود</button>
+          </div>
+          <p id="copyFeedback" class="hidden" style="color: var(--success); font-size: 0.85rem; margin-top: 8px;">تم نسخ الكود</p>
+        </div>
+
+        <div id="summaryBox" class="summary-box hidden">
+          <ul id="summaryList" class="meta-list"></ul>
+        </div>
+
+        <a href="/index.html" class="btn btn-primary btn-block">استعراض فعاليات أخرى</a>
+      </div>
+
+      <div id="missingCard" class="state-box hidden">
+        <p style="margin-bottom: 16px;">لا توجد بيانات تأكيد تسجيل لعرضها.</p>
+        <a href="/index.html" class="btn btn-primary">العودة إلى الرئيسية</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">منصة حاضر لإدارة الفعاليات والتسجيل © 2026</div>
+  </footer>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/confirmation.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>حاضر | الفعاليات المتاحة</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="/index.html" class="brand">
+        <span class="brand-mark">ح</span>
+        <span>حاضر</span>
+      </a>
+      <nav class="nav-actions">
+        <a href="/admin-login.html" class="btn btn-secondary btn-sm">لوحة الإدارة</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>منصة حاضر للفعاليات والورش</h1>
+      <p>استعرض الفعاليات والمحاضرات واللقاءات المتاحة وسجّل مقعدك أونلاين بسهولة في ثوانٍ.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="section-header">
+      <h2 class="section-title">الفعاليات المتاحة</h2>
+    </div>
+
+    <div id="alertBox" class="alert hidden" role="alert"></div>
+    <div id="loadingBox" class="state-box">جاري تحميل الفعاليات المتاحة...</div>
+    <div id="emptyBox" class="state-box hidden">لا توجد فعاليات متاحة حالياً.</div>
+    <div id="eventsGrid" class="events-grid hidden"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">منصة حاضر لإدارة الفعاليات والتسجيل © 2026</div>
+  </footer>
+
+  <script src="/js/utils.js"></script>
+  <script src="/js/main.js"></script>
+</body>
+</html>
